@@ -1,0 +1,5 @@
+=== docker images rag-service ===
+REPOSITORY    TAG       SIZE      CREATED AT
+rag-service   latest    14.7GB    2026-06-13 19:25:08 +0300 EEST
+rag-service   slim      14.7GB    2026-06-13 18:55:13 +0300 EEST
+rag-service   naive     16GB      2026-06-12 21:28:09 +0300 EEST

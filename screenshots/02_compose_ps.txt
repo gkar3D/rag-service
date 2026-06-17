@@ -1,0 +1,7 @@
+=== docker compose ps ===
+NAME                        IMAGE                   COMMAND                  SERVICE       CREATED          STATUS                          PORTS
+rag-service-langfuse-1      langfuse/langfuse:3     "dumb-init -- ./web/…"   langfuse      16 minutes ago   Restarting (1) 56 seconds ago   
+rag-service-langfuse-db-1   postgres:16-alpine      "docker-entrypoint.s…"   langfuse-db   16 minutes ago   Up 16 minutes (healthy)         5432/tcp
+rag-service-qdrant-1        qdrant/qdrant:v1.13.0   "./entrypoint.sh"        qdrant        16 minutes ago   Up 16 minutes (healthy)         0.0.0.0:6333->6333/tcp, [::]:6333->6333/tcp
+rag-service-rag-1           rag-service:latest      "uvicorn app.main:ap…"   rag           5 minutes ago    Up 5 minutes (healthy)          0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+rag-service-redis-1         redis:7-alpine          "docker-entrypoint.s…"   redis         16 minutes ago   Up 16 minutes (healthy)         0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp

@@ -1,0 +1,13 @@
+=== POST /ask ===
+{
+    "answer":  "According to the provided context, the twelve-factor app is a methodology for building modern, scalable, maintainable software-as-a-service apps.",
+    "sources":  [
+                    "b39d7dd8-7231-404d-98a0-8cfe3b24e2e5",
+                    "67a2ece2-8a49-4c4b-aec1-83affe5aa6af",
+                    "5d9ae3e9-8a04-45a6-bd56-3d2a8956793c",
+                    "17c4da18-483a-4086-a787-29e397d8ff6b",
+                    "97f87c9e-8b6a-401a-94a5-68045bc1b23a"
+                ],
+    "cost_usd":  0.0,
+    "cache_hit":  true
+}

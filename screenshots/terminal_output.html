@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { background: #1e1e1e; font-family: 'Consolas', monospace; padding: 20px; }
+.terminal { background: #0c0c0c; color: #cccccc; padding: 20px; border-radius: 8px; margin: 20px 0; white-space: pre; font-size: 13px; line-height: 1.5; }
+.cmd { color: #4ec9b0; }
+h2 { color: #569cd6; font-family: sans-serif; }
+</style>
+</head>
+<body>
+
+<h2>1. docker images rag-service</h2>
+<div class="terminal"><span class="cmd">PS C:\rag-service&gt; docker images rag-service --format "table {{.Repository}}	{{.Tag}}	{{.Size}}	{{.CreatedAt}}"</span>
+=== docker images rag-service ===
+REPOSITORY    TAG       SIZE      CREATED AT
+rag-service   latest    14.7GB    2026-06-13 19:25:08 +0300 EEST
+rag-service   slim      14.7GB    2026-06-13 18:55:13 +0300 EEST
+rag-service   naive     16GB      2026-06-12 21:28:09 +0300 EEST
+</div>
+
+<h2>2. docker compose ps</h2>
+<div class="terminal"><span class="cmd">PS C:\rag-service&gt; docker compose ps</span>
+=== docker compose ps ===
+NAME                        IMAGE                   COMMAND                  SERVICE       CREATED          STATUS                          PORTS
+rag-service-langfuse-1      langfuse/langfuse:3     "dumb-init -- ./web/…"   langfuse      16 minutes ago   Restarting (1) 56 seconds ago   
+rag-service-langfuse-db-1   postgres:16-alpine      "docker-entrypoint.s…"   langfuse-db   16 minutes ago   Up 16 minutes (healthy)         5432/tcp
+rag-service-qdrant-1        qdrant/qdrant:v1.13.0   "./entrypoint.sh"        qdrant        16 minutes ago   Up 16 minutes (healthy)         0.0.0.0:6333->6333/tcp, [::]:6333->6333/tcp
+rag-service-rag-1           rag-service:latest      "uvicorn app.main:ap…"   rag           5 minutes ago    Up 5 minutes (healthy)          0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+rag-service-redis-1         redis:7-alpine          "docker-entrypoint.s…"   redis         16 minutes ago   Up 16 minutes (healthy)         0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp
+</div>
+
+<h2>3. curl /ask response</h2>
+<div class="terminal"><span class="cmd">PS C:\rag-service&gt; Invoke-RestMethod http://localhost:8000/ask -Method Post -Headers @{"X-API-Key"="demo-free";"Content-Type"="application/json"} -Body '{"query":"What is twelve-factor?"}'</span>
+=== POST /ask ===
+{
+    "answer":  "According to the provided context, the twelve-factor app is a methodology for building modern, scalable, maintainable software-as-a-service apps.",
+    "sources":  [
+                    "b39d7dd8-7231-404d-98a0-8cfe3b24e2e5",
+                    "67a2ece2-8a49-4c4b-aec1-83affe5aa6af",
+                    "5d9ae3e9-8a04-45a6-bd56-3d2a8956793c",
+                    "17c4da18-483a-4086-a787-29e397d8ff6b",
+                    "97f87c9e-8b6a-401a-94a5-68045bc1b23a"
+                ],
+    "cost_usd":  0.0,
+    "cache_hit":  true
+}
+</div>
+
+</body>
+</html>
