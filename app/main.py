@@ -103,6 +103,8 @@ class AskResponse(BaseModel):
     sources: list[str] = []
     cost_usd: float = 0.0
     cache_hit: bool = False
+    fallback_used: bool = False
+    model: str = ""
 
 
 @app.post("/ask", response_model=AskResponse)
@@ -216,6 +218,8 @@ async def ask(
         sources=done_data.get("sources", []),
         cost_usd=done_data.get("cost_usd", 0.0),
         cache_hit=False,
+        fallback_used=done_data.get("fallback_used", False),
+        model=done_data.get("model", model),
     )
 
 
